@@ -4,8 +4,9 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 ## Features
 
-- View all available extracurricular activities
+- View all available extracurricular activities and their participants
 - Sign up for activities
+- Unregister participants from activities
 
 ## Getting Started
 
@@ -25,12 +26,24 @@ A super simple FastAPI application that allows students to view and sign up for 
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
 
+## Tests
+
+From the repository root, install the dependencies in `requirements.txt` and run:
+
+```
+python -m pytest tests -v
+```
+
+Tests use isolated in-memory activity data and do not require a running server.
+They follow the Arrange-Act-Assert pattern, with shared setup in pytest fixtures.
+
 ## API Endpoints
 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| DELETE | `/activities/{activity_name}/signup?email=student@mergington.edu` | Unregister from an activity                                         |
 
 ## Data Model
 
